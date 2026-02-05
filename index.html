@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Album Video Bro</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #000; color: #fff; }
+    .player { max-width: 800px; margin: 30px auto; }
+    video { width: 100%; height: auto; background: #000; }
+    .list { display: flex; justify-content: space-around; margin: 20px auto; max-width: 800px; }
+    .list video { width: 30%; cursor: pointer; border: 2px solid #333; }
+    .list video:hover { border-color: #fff; }
+  </style>
+</head>
+<body>
+
+<div class="player">
+  <video id="mainVid" controls autoplay>
+    <source src="https://cdnvidey.co/N2PTgAwr1.mp4" type="video/mp4">
+    Your browser tidak support video.
+  </video>
+</div>
+
+<div class="list">
+  <video onclick="playVid('https://cdnvidey.co/N2PTgAwr1.mp4')" src="https://cdnvidey.co/N2PTgAwr1.mp4"></video>
+  <video onclick="playVid('https://cdn.videy.co/RbXokQnQ1.mp4')" src="https://cdn.videy.co/RbXokQnQ1.mp4"></video>
+  <video onclick="playVid('https://cdn.videy.co/xNy9Rvx51.mp4')" src="https://cdn.videy.co/xNy9Rvx51.mp4"></video>
+</div>
+
+<script>
+  function playVid(src) {
+    const main = document.getElementById("mainVid");
+    main.src = src;
+    main.play();
+  }
+
+  // Auto next
+  const list = [
+    "https://cdnvidey.co/N2PTgAwr1.mp4",
+    "https://cdn.videy.co/RbXokQnQ1.mp4",
+    "https://cdn.videy.co/xNy9Rvx51.mp4"
+  ];
+  let idx = 0;
+  const main = document.getElementById("mainVid");
+  main.addEventListener("ended", () => {
+    idx = (idx + 1) % list.length;
+    playVid(list[idx]);
+  });
+</script>
+
+</body>
+</html>
